@@ -104,7 +104,11 @@ func TestDumpTunnelLogsOnFail_EmitsOnFailure(t *testing.T) {
 		return
 	}
 
-	cmd := exec.Command(os.Args[0], "-test.run=^TestDumpTunnelLogsOnFail_EmitsOnFailure$", "-test.v")
+	executable, err := os.Executable()
+	if err != nil {
+		t.Fatalf("locate test executable: %v", err)
+	}
+	cmd := exec.Command(executable, "-test.run=^TestDumpTunnelLogsOnFail_EmitsOnFailure$", "-test.v") // #nosec G204 -- Relaunch only this test binary, located by os.Executable, with fixed arguments.
 	cmd.Env = append(os.Environ(), helperEnv+"=1")
 	output, err := cmd.CombinedOutput()
 	if exitErr, ok := err.(*exec.ExitError); !ok || exitErr.ExitCode() != 1 {

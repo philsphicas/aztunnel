@@ -96,6 +96,14 @@ those writes would not trigger the downstream workflows.
 Ensure the credential is available to Dependabot-triggered workflows; where
 Dependabot secrets are used, configure `GH_AUTOMATION_TOKEN` there too.
 
+Public repositories also need an active Actions event policy explicitly allowing
+`pull_request_target` for `.github/workflows/dependabot-auto-merge.yml`. Scope the
+policy to that exact workflow path and restrict its allowed actors to
+`dependabot[bot]` (Bot ID `49699333`); leave other workflows under the default
+protections. The workflow only reads metadata, approves eligible updates, and
+enables auto-merge. It must not check out or execute pull request code.
+See [GitHub's default event policy](https://docs.github.com/en/actions/reference/security/securely-using-pull_request_target#default-policy-for-pull_request_target).
+
 ## Recovery and publication safety
 
 If preparation reports missing, pending, or failed CI, wait for successful
