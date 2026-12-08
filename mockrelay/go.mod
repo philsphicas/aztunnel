@@ -14,7 +14,7 @@ go 1.27.4
 require (
 	github.com/KimMachineGun/automemlimit v1.0.2
 	github.com/alecthomas/kong v1.17.0
-	github.com/coder/websocket v1.8.15
+	github.com/coder/websocket v1.8.16
 	github.com/philsphicas/aztunnel v0.0.0
 	golang.org/x/sync v0.25.0
 )
