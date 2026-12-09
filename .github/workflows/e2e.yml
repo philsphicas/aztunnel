@@ -70,6 +70,9 @@ jobs:
     if: github.event_name != 'pull_request' || !contains(github.event.pull_request.labels.*.name, 'skip-e2e')
     runs-on: ubuntu-26.04
     environment: e2e-azure
+    env:
+      # Use azure/login's OIDC session, not the hosted runner's IMDS endpoint.
+      AZURE_TOKEN_CREDENTIALS: AzureCLICredential
     # Parallelism strategy: split the Azure suite along the existing
     # auth axis so the two halves of the matrix that previously ran
     # serially within one process now run concurrently in two jobs.

@@ -106,6 +106,12 @@ add one too — the scenario keeps the behavior covered against Azure.
 ## Backend-specific setup
 
 See `e2e/backends/azure/README.md` for Azure (subscription, RG, `make e2e-setup`).
+
+The Azure E2E and janitor CI jobs set
+`AZURE_TOKEN_CREDENTIALS=AzureCLICredential` to use the OIDC session established
+by `azure/login`. This prevents a hosted runner's managed-identity endpoint from
+stopping the default credential chain before it reaches Azure CLI. Local runs
+keep the default credential selection unless this variable is explicitly set.
 See `e2e/backends/mock/README.md` for mock (no setup; runs anywhere Go runs).
 
 ## Implementation pointers
