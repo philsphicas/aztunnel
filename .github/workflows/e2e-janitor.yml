@@ -24,8 +24,11 @@ permissions:
 
 jobs:
   janitor:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     environment: e2e-azure
+    env:
+      # Use azure/login's OIDC session, not the hosted runner's IMDS endpoint.
+      AZURE_TOKEN_CREDENTIALS: AzureCLICredential
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7

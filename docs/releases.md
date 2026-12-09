@@ -63,6 +63,20 @@ then the non-required `container-azurelinux3` job fails; updates still merge,
 but development and maintenance releases pause because they require a green CI
 run on `main`. Rerun that run (or push anything) once the image is published.
 
+## Runner compatibility checks
+
+The **Release Smoke** workflow runs on release-workflow and container-build
+pull requests, or by manual dispatch. It uses the production packaging action
+for all five binary targets and the shared six-image release matrix for
+amd64/arm64 builds with QEMU. Binary bundles and OCI image archives are uploaded
+as one-day Actions artifacts. It does not push images, create tags, or publish
+GitHub releases; registry promotion and publication rollback are not exercised.
+
+For additional runner validation on a branch, manually dispatch **E2E Janitor**
+with `dry-run` set to `true` and **Perf (PR, opt-in)**. Do not run release tagging
+or updater workflows merely to test runner compatibility: they can modify
+repository or registry state.
+
 ## Setup
 
 The `stable-release` GitHub environment must require maintainer approval and
@@ -81,6 +95,14 @@ Do not substitute `GITHUB_TOKEN` for tag creation or Dependabot auto-merges:
 those writes would not trigger the downstream workflows.
 Ensure the credential is available to Dependabot-triggered workflows; where
 Dependabot secrets are used, configure `GH_AUTOMATION_TOKEN` there too.
+
+Public repositories also need an active Actions event policy explicitly allowing
+`pull_request_target` for `.github/workflows/dependabot-auto-merge.yml`. Scope the
+policy to that exact workflow path and restrict its allowed actors to
+`dependabot[bot]` (Bot ID `49699333`); leave other workflows under the default
+protections. The workflow only reads metadata, approves eligible updates, and
+enables auto-merge. It must not check out or execute pull request code.
+See [GitHub's default event policy](https://docs.github.com/en/actions/reference/security/securely-using-pull_request_target#default-policy-for-pull_request_target).
 
 ## Recovery and publication safety
 
