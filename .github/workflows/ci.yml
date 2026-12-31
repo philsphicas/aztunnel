@@ -130,27 +130,27 @@ jobs:
 
       - name: golangci-lint
         if: ${{ !cancelled() && steps.golangci.outcome == 'success' }}
-        uses: golangci/golangci-lint-action@v9
+        uses: golangci/golangci-lint-action@v10
         with:
           version: ${{ steps.golangci.outputs.version }}
 
       - name: golangci-lint (mockrelay)
         if: ${{ !cancelled() && steps.golangci.outcome == 'success' }}
-        uses: golangci/golangci-lint-action@v9
+        uses: golangci/golangci-lint-action@v10
         with:
           version: ${{ steps.golangci.outputs.version }}
           working-directory: mockrelay
 
       - name: golangci-lint (e2e)
         if: ${{ !cancelled() && steps.golangci.outcome == 'success' }}
-        uses: golangci/golangci-lint-action@v9
+        uses: golangci/golangci-lint-action@v10
         with:
           version: ${{ steps.golangci.outputs.version }}
           working-directory: e2e
 
       - name: golangci-lint (e2e/infra)
         if: ${{ !cancelled() && steps.golangci.outcome == 'success' }}
-        uses: golangci/golangci-lint-action@v9
+        uses: golangci/golangci-lint-action@v10
         with:
           version: ${{ steps.golangci.outputs.version }}
           working-directory: e2e/infra
